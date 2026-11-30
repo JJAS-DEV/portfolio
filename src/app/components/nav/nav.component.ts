@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { Component } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 
@@ -9,5 +10,34 @@ import { Router, RouterModule } from '@angular/router';
   styleUrl: './nav.component.css'
 })
 export class NavComponent {
-  constructor (private router:Router) {}
+  constructor (private router:Router,private viewportScroller: ViewportScroller) {}
+
+
+
+    scrollToSection(id: string): void {
+
+    if (this.router.url.startsWith('/presentacion')) {
+
+      this.viewportScroller.scrollToAnchor(id);
+
+    } else {
+
+      this.router.navigate(['/presentacion']).then(() => {
+
+        setTimeout(() => {
+          this.viewportScroller.scrollToAnchor(id);
+        }, 200);
+
+      });
+
+    }
+
+  }
+ 
 }
+
+
+
+
+  
+
