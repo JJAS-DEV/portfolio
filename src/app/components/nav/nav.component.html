@@ -1,47 +1,78 @@
 
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm text-light ">
-  <div class="container-fluid d-flex align-items-center justify-content-between">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm text-light">
+  <div class="container-fluid">
 
-    <!-- Contenido principal alineado a la izquierda -->
-    <div class="d-flex align-items-center">
-      <!-- Logo + Título -->
-      <a class="navbar-brand fw-bold text-primary d-flex align-items-center me-3" >
-        <img src="img/ninja.png" style="height: 60px; width: 60px; margin-right: 6px;">
-        <span class="fs-4 titulo-brillante">JJAS</span>
-      </a>
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold text-primary d-flex align-items-center" href="#">
+      <img
+        src="img/ninja.png"
+        style="height: 60px; width: 60px; margin-right: 6px;"
+        alt="Logo"
+      >
+      <span class="fs-4 titulo-brillante">JJAS</span>
+    </a>
 
-      <!-- Menú de navegación -->
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ">
-          <li class="nav-item">
-    
-            <a class="nav-link active custom-nav-link" [routerLink]="['/presentacion']" fragment="jonathanAyona">Inicio</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link custom-nav-link"  [routerLink]="['/presentacion']" fragment="Skills">Skills</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link custom-nav-link" [routerLink]="['/presentacion']" fragment="Proyectos">Proyectos</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link custom-nav-link" [routerLink]="['/presentacion']" fragment="educacion">Educacion</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link custom-nav-link" [routerLink]="['/presentacion']" fragment="certificados">certificados</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link custom-nav-link" [routerLink]="['/contacto']" >Contacto</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Botón hamburguesa a la derecha -->
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <!-- Botón hamburguesa -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
+
+    <!-- Menú -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link active custom-nav-link"
+             (click)="scrollToSection('jonathanAyona')">
+            Inicio
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link custom-nav-link"
+             (click)="scrollToSection('Skills')">
+            Skills
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link custom-nav-link"
+             (click)="scrollToSection('Proyectos')">
+            Proyectos
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link custom-nav-link"
+             (click)="scrollToSection('educacion')">
+            Educación
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link custom-nav-link"
+             (click)="scrollToSection('certificados')">
+            Certificados
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link custom-nav-link"
+             [routerLink]="['/contacto']">
+            Contacto
+          </a>
+        </li>
+
+      </ul>
+    </div>
 
   </div>
 </nav>
